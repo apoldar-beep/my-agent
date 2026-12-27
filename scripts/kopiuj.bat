@@ -1,5 +1,8 @@
 @echo off
 setlocal
+REM Zapamietaj biezaca strone kodowa, aby przywrocic ja na koncu
+for /f "tokens=2 delims=:." %%a in ('chcp') do set "STARACP=%%a"
+set "STARACP=%STARACP: =%"
 chcp 65001 >nul
 
 REM === USTAWIENIA - wpisz wlasne sciezki ===
@@ -43,5 +46,6 @@ echo BLAD kopiowania. Kod robocopy: %KOD%. Szczegoly w logu: "%LOG%"
 set "WYNIK=1"
 
 :koniec
+chcp %STARACP% >nul
 if /i not "%~1"=="auto" pause
 exit /b %WYNIK%
