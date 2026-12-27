@@ -5,13 +5,16 @@ for /f "tokens=2 delims=:." %%a in ('chcp') do set "STARACP=%%a"
 set "STARACP=%STARACP: =%"
 chcp 65001 >nul
 
+REM Data wykonania w formacie RRRR-MM-DD (niezalezna od ustawien regionalnych)
+for /f %%d in ('powershell -NoProfile -Command "Get-Date -Format yyyy-MM-dd"') do set "DATA=%%d"
+
 REM === USTAWIENIA - wpisz wlasne sciezki ===
 REM Skad pobierane sa dane
 set "ZRODLO=C:\Dane\Zrodlo"
 REM Dokad maja zostac skopiowane
 set "CEL=D:\Kopia\Cel"
-REM Pelna sciezka pliku z logiem
-set "LOG=C:\Logi\kopiuj.log"
+REM Pelna sciezka pliku z logiem; %DATA% to data wykonania
+set "LOG=C:\Logi\kopiuj_%DATA%.log"
 REM =========================================
 REM Uzycie:  kopiuj.bat        - kopiuje
 REM          kopiuj.bat test   - tylko pokazuje, co zostaloby skopiowane
