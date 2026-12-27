@@ -10,8 +10,8 @@ REM Skad pobierane sa dane
 set "ZRODLO=C:\Dane\Zrodlo"
 REM Dokad maja zostac skopiowane
 set "CEL=D:\Kopia\Cel"
-REM Plik z logiem (domyslnie obok skryptu)
-set "LOG=%~dp0kopiuj.log"
+REM Pelna sciezka pliku z logiem
+set "LOG=C:\Logi\kopiuj.log"
 REM =========================================
 REM Uzycie:  kopiuj.bat        - kopiuje
 REM          kopiuj.bat test   - tylko pokazuje, co zostaloby skopiowane
@@ -25,6 +25,9 @@ set "TRYB="
 if /i "%~1"=="test" set "TRYB=/L"
 
 if not exist "%ZRODLO%\" goto :brak_zrodla
+
+REM Utworz folder na log, jesli nie istnieje
+for %%i in ("%LOG%") do if not exist "%%~dpi" mkdir "%%~dpi"
 
 robocopy "%ZRODLO%" "%CEL%" /E /COPY:DAT /DCOPY:DAT /XJ /R:2 /W:5 /NP /TEE /UNILOG+:"%LOG%" %TRYB%
 set "KOD=%ERRORLEVEL%"
